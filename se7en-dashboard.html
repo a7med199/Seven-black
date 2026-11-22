@@ -537,7 +537,8 @@ tr:hover td{background:rgba(255,255,255,0.02)}
 
 /* ── Item adder ───────────────────────────────────────────── */
 .item-adder{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
-.item-row-form{display:grid;grid-template-columns:1fr 80px 60px 60px 32px;gap:6px;align-items:center}
+.item-row-form{display:grid;grid-template-columns:1fr 1fr 64px 56px 32px;gap:6px;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.item-row-form .ir-prod{grid-column:1/-1}
 .item-row-form select,.item-row-form input{
   background:rgba(255,255,255,0.04);
   border:1px solid var(--border);
@@ -868,7 +869,9 @@ tr:hover td{background:rgba(255,255,255,0.02)}
           <option>T-Shirt</option>
           <option>Pants</option>
           <option>Hoodie</option>
-          <option>Accessory</option>
+          <option>Suit</option>
+          <option>Crewneck</option>
+          <option>Zipper</option>
         </select>
       </div>
     </div>
@@ -876,8 +879,12 @@ tr:hover td{background:rgba(255,255,255,0.02)}
       <div class="fg"><label>Subcategory / Fit</label><input id="p-subcat" placeholder="Box Fit, Oversize Fit, Regular…"></div>
       <div class="fg"><label>Product ID</label><input id="p-id" placeholder="tshirt-box-1" style="font-family:var(--mono);font-size:11px"></div>
     </div>
+    <div class="fgrow" id="p-fits-row" style="display:none">
+      <div class="fg"><label id="p-fit1-lbl">Box Fit price (L.E)</label><input id="p-fit1" type="number"></div>
+      <div class="fg"><label id="p-fit2-lbl">Oversize Fit price (L.E)</label><input id="p-fit2" type="number"></div>
+    </div>
     <div class="fgrow">
-      <div class="fg"><label>Price (L.E)</label><input id="p-price" type="number" placeholder="500"></div>
+      <div class="fg" id="p-price-grp"><label>Price (L.E)</label><input id="p-price" type="number" placeholder="500"></div>
       <div class="fg"><label>Stock</label><input id="p-stock" type="number" placeholder="20"></div>
     </div>
     <div class="fg" style="margin-top:4px"><label>Description</label><textarea id="p-desc" rows="3" placeholder="Brief description…"></textarea></div>
@@ -908,7 +915,8 @@ const FIREBASE_CONFIG = {
 };
 
 const LS_ORDERS = 'se7en_orders_v2';
-const LS_PRODS  = 'se7en_products_v2';
+const LS_PRODS  = 'se7en_products_v4';
+const LS_PRODS_OLD = ['se7en_products_v3', 'se7en_products_v2'];
 const PER       = 10;
 
 let state = { orders: [], prods: [], firestoreReady: false };
@@ -1144,6 +1152,18 @@ function loadProds() {
       if (!state.prods.length) initProds();
     } else {
       initProds();
+      // carry over stock levels from previous catalog versions
+      try {
+        LS_PRODS_OLD.forEach(key => {
+          const old = JSON.parse(localStorage.getItem(key) || 'null');
+          (old?.prods || []).forEach(op => {
+            const np = state.prods.find(p => p.id === op.id);
+            if (np && typeof op.stock === 'number' && !np._stockSet) { np.stock = op.stock; np._stockSet = true; }
+          });
+        });
+        state.prods.forEach(p => delete p._stockSet);
+        persistProds();
+      } catch {}
     }
   } catch { initProds(); }
 }
@@ -1260,6 +1280,15 @@ function renderOrders() {
   document.getElementById('pg-btns').innerHTML = ph;
 }
 
+function priceLabel(p) {
+  if (p.fits && p.fits.length) {
+    const prices = p.fits.map(f => f.price || 0);
+    const lo = Math.min(...prices), hi = Math.max(...prices);
+    return lo === hi ? `${lo.toLocaleString()} L.E` : `${lo.toLocaleString()} – ${hi.toLocaleString()} L.E`;
+  }
+  return `${(p.price||0).toLocaleString()} L.E`;
+}
+
 function renderProds() {
   const g    = document.getElementById('prod-grid');
   const cnt  = document.getElementById('prod-count');
@@ -1273,7 +1302,7 @@ function renderProds() {
       <div class="pname">${p.name}</div>
       <div class="pcat">${p.category}${p.subcategory ? ` · ${p.subcategory}` : ''}</div>
     </div>
-    <div class="pprice">${(p.price||0).toLocaleString()} L.E</div>
+    <div class="pprice">${priceLabel(p)}</div>
     <span class="pstock ${(p.stock||0) > 8 ? 'ps-ok' : 'ps-low'}">${p.stock||0} in stock</span>
     <div class="pbtns">
       <button class="pbtn" data-editprod="${p.id}">✏ Edit</button>
@@ -1452,22 +1481,43 @@ function openDetail(id) {
 
 function addItemRow(item = null) {
   const opts = state.prods.map(p =>
-    `<option value="${p.id}" data-price="${p.price}" ${item && item.productId === p.id ? 'selected' : ''}>${p.name}${p.subcategory?' ('+p.subcategory+')':''} — ${(p.price||0).toLocaleString()} L.E</option>`
+    `<option value="${p.id}" data-price="${p.price}" ${item && item.productId === p.id ? 'selected' : ''}>${p.name}${p.subcategory?' ('+p.subcategory+')':''} — ${priceLabel(p)}</option>`
   ).join('');
   const row = document.createElement('div');
   row.className = 'item-row-form';
   row.innerHTML = `
     <select class="ir-prod">${opts}</select>
-    <input type="text" class="ir-color" placeholder="Color" value="${item?.color||''}">
-    <select class="ir-size">
-      <option ${item?.size==='S'?'selected':''}>S</option>
-      <option ${!item||item.size==='M'?'selected':''}>M</option>
-      <option ${item?.size==='L'?'selected':''}>L</option>
-      <option ${item?.size==='XL'?'selected':''}>XL</option>
-      <option ${item?.size==='XXL'?'selected':''}>XXL</option>
-    </select>
+    <select class="ir-fit"></select>
+    <select class="ir-color"></select>
+    <select class="ir-size"></select>
     <input type="number" class="ir-qty" min="1" value="${item?.quantity||1}">
     <button type="button" class="ir-remove">✕</button>`;
+
+  // Fill color + size choices for the selected product
+  const fillChoices = (wantColor, wantSize, wantFit) => {
+    const pid  = row.querySelector('.ir-prod').value;
+    const meta = CATALOG_META[pid] || { colors: [], sizes: ['S','M','L','XL','XXL'] };
+    const colors = [...meta.colors];
+    const sizes  = [...meta.sizes];
+    if (wantColor && !colors.includes(wantColor)) colors.push(wantColor); // keep old/custom values
+    if (wantSize  && !sizes.includes(wantSize))   sizes.push(wantSize);
+    const fits = meta.fits ? [...meta.fits] : [];
+    if (wantFit && fits.length && !fits.includes(wantFit)) fits.push(wantFit);
+    const fitSel = row.querySelector('.ir-fit');
+    fitSel.innerHTML = fits.length
+      ? fits.map(f => `<option ${f === wantFit ? 'selected' : ''}>${f}</option>`).join('')
+      : '<option value="">No fit option</option>';
+    fitSel.disabled = !fits.length;
+    const colorSel = row.querySelector('.ir-color');
+    const sizeSel  = row.querySelector('.ir-size');
+    colorSel.innerHTML = colors.length
+      ? colors.map(c => `<option ${c === wantColor ? 'selected' : ''}>${c}</option>`).join('')
+      : '<option value="">—</option>';
+    sizeSel.innerHTML = sizes.map(s => `<option ${s === wantSize ? 'selected' : ''}>${s}</option>`).join('');
+  };
+  fillChoices(item?.color || '', item?.size || '', item?.fit || '');
+  row.querySelector('.ir-prod').addEventListener('change', () => fillChoices('', '', ''));
+
   row.querySelector('.ir-remove').addEventListener('click', () => row.remove());
   document.getElementById('item-adder').appendChild(row);
 }
@@ -1476,10 +1526,13 @@ function collectItems() {
   return Array.from(document.querySelectorAll('.item-row-form')).map(row => {
     const pid = row.querySelector('.ir-prod').value;
     const p   = state.prods.find(x => x.id === pid) || { name: 'Unknown', price: 0 };
+    const fitName = (row.querySelector('.ir-fit').value || '').trim();
+    const fit     = (p.fits || []).find(f => f.name === fitName);
     return {
       productId: pid,
-      productName: p.name,
-      price: p.price,
+      productName: fitName && p.fits ? `${p.name} — ${fitName}` : p.name,
+      price: fit ? fit.price : p.price,
+      fit: p.fits ? fitName : null,
       color: (row.querySelector('.ir-color').value || '').trim(),
       size: row.querySelector('.ir-size').value,
       quantity: parseInt(row.querySelector('.ir-qty').value) || 1
@@ -1560,16 +1613,43 @@ async function saveOrder() {
   }
 }
 
+// ── Colors & sizes available per storefront product ─────────────────────
+const STD_SIZES = ['M','L','XL','XXL'];
+const HOODIE_CREW_COLORS = ['Black','White','Light Gray','Dark Gray','Navy Blue','Burgundy'];
+const CATALOG_META = {
+  'hoodie-1':          { colors: HOODIE_CREW_COLORS, sizes: STD_SIZES, fits: ['Box Fit','Oversize Fit'] },
+  'crewneck-1':        { colors: HOODIE_CREW_COLORS, sizes: STD_SIZES, fits: ['Box Fit','Oversize Fit'] },
+  'zipper-box-1':      { colors: ['Black','Burgundy','Light Gray'], sizes: STD_SIZES },
+  'suit-1':            { colors: ['Black','Light Gray','Burgundy'], sizes: STD_SIZES },
+  'Pants-1':           { colors: ['Black','White','Brown','Burgundy','Dark Gray','Pink'], sizes: ['L','XL','XXL'] },
+  'tshirt-box-1':      { colors: ['White','Black','Gray','Burgundy'], sizes: STD_SIZES },
+  'tshirt-box-new-1':  { colors: ['White','Black','Navy Blue','Dark Gray','Burgundy'], sizes: STD_SIZES },
+  'tshirt-over-1':     { colors: ['White','Black','Light Gray','Burgundy','Baby Blue'], sizes: STD_SIZES },
+  'tshirt-over-new-1': { colors: ['White','Black','Dark Gray','Navy Blue','Burgundy'], sizes: STD_SIZES },
+  'tshirt-reg-1':      { colors: ['White','Black','Navy Blue','Burgundy'], sizes: STD_SIZES },
+  'tshirt-1':          { colors: ['White','Black','Gray','Navy Blue','Burgundy','Baby Blue'], sizes: STD_SIZES },
+  'tshirt-2':          { colors: ['White','Black','Gray','Navy Blue','Burgundy','Baby Blue'], sizes: STD_SIZES },
+  'cloud-box-tee':     { colors: ['Black','White','Gray','Burgundy','Navy Blue','Red'], sizes: STD_SIZES },
+  'slouch-standard-tee': { colors: ['Black','White','Gray','Burgundy','Navy Blue','Red'], sizes: STD_SIZES },
+};
+
 function initProds() {
   state.prods = [
-    { id:'tshirt-box-1',  name:'Box Fit Tee — Original', category:'T-Shirt', subcategory:'Box Fit', price:550, stock:20, description:'Original Box Fit T-Shirt, 100% cotton. Colors: White, Black, Gray, Burgundy.' },
-    { id:'tshirt-box-new-1', name:'Box Fit Tee — New Drop', category:'T-Shirt', subcategory:'Box Fit', price:550, stock:20, description:'New Box Fit drop with front/back product imagery. Sizes: M, L, XL, XXL. Colors: White, Navy Blue, Dark Gray, Burgundy.' },
+    { id:'hoodie-1', name:'Se7en Hoodie', category:'Hoodie', subcategory:'Box Fit / Oversize Fit', price:659, fits:[{name:'Box Fit',price:659},{name:'Oversize Fit',price:675}], stock:20, description:'Premium heavyweight hoodie — customer chooses Box Fit (659) or Oversize Fit (675). Colors: Black, White, Light Gray, Dark Gray, Navy Blue, Burgundy. Sizes: M, L, XL, XXL.' },
+    { id:'crewneck-1', name:'Se7en Crewneck', category:'Crewneck', subcategory:'Box Fit / Oversize Fit', price:559, fits:[{name:'Box Fit',price:559},{name:'Oversize Fit',price:575}], stock:20, description:'Soft premium crewneck — customer chooses Box Fit (559) or Oversize Fit (575). Colors: Black, White, Light Gray, Dark Gray, Navy Blue, Burgundy. Sizes: M, L, XL, XXL.' },
+    { id:'zipper-box-1', name:'Se7en Zipper — Box Fit', category:'Zipper', subcategory:'Box Fit', price:769, stock:20, description:'Double zip-up box fit hoodie. Colors: Black, Burgundy, Light Gray. Sizes: M, L, XL, XXL.' },
+    { id:'suit-1', name:'Se7en Suit', category:'Suit', subcategory:'', price:1299, stock:20, description:'Matching Se7en suit set. Colors: Black, Light Gray, Burgundy. Sizes: M, L, XL, XXL.' },
+    { id:'Pants-1', name:'Sweet Pants', category:'Pants', subcategory:'Wide Leg', price:629, stock:20, description:'Premium heavyweight street pants with a clean oversized silhouette. Colors: Black, White, Brown, Burgundy, Dark Gray, Pink. Sizes: L, XL, XXL.' },
+    // T-shirts (Summer Collection) — currently hidden on the storefront
+    { id:'tshirt-box-1', name:'Box Fit Tee — Original', category:'T-Shirt', subcategory:'Box Fit', price:550, stock:20, description:'Original Box Fit T-Shirt, 100% cotton. Colors: White, Black, Gray, Burgundy.' },
+    { id:'tshirt-box-new-1', name:'Box Fit Tee — New Drop', category:'T-Shirt', subcategory:'Box Fit', price:720, stock:20, description:'New Box Fit drop with front/back imagery. Colors: White, Black, Navy Blue, Dark Gray, Burgundy.' },
     { id:'tshirt-over-1', name:'Oversize Fit Tee — Original', category:'T-Shirt', subcategory:'Oversize Fit', price:600, stock:15, description:'Original Oversize Fit unisex tee, 100% cotton. Colors: White, Black, Light Gray, Burgundy, Baby Blue.' },
-    { id:'tshirt-over-new-1', name:'Oversize Fit Tee — New Drop', category:'T-Shirt', subcategory:'Oversize Fit', price:600, stock:15, description:'New Oversize Fit drop with front/back product imagery. Sizes: S, M, L, XL, XXL. Colors: White, Black, Dark Gray, Navy Blue, Burgundy.' },
-    { id:'tshirt-reg-1',  name:'Regular Fit Tee',   category:'T-Shirt', subcategory:'Regular',      price:550,  stock:18, description:'Classic everyday t-shirt with a clean fit, soft fabric, 100% cotton and all-day comfort. Colors: White, Black, Navy Blue, Burgundy.' },
-    { id:'tshirt-1', name:'Core T-Shirt', category:'T-Shirt', subcategory:'Box Fit', price:68, stock:20, description:'Original Core T-Shirt with a minimal boxy fit. Sizes: M, L, XL, XXL.' },
-    { id:'tshirt-2', name:'Contour Tee', category:'T-Shirt', subcategory:'Regular', price:74, stock:20, description:'Original Contour Tee with soft structure and tailored proportions. Sizes: M, L, XL, XXL.' },
-    { id:'Pants-1',       name:'Sweet Pants',    category:'Pants',   subcategory:'Wide Leg',     price:600,  stock:20, description:'Premium heavyweight wide-leg pants with a clean oversized silhouette and refined monochrome detailing. Colors: White, Gray, Black.' },
+    { id:'tshirt-over-new-1', name:'Oversize Fit Tee — New Drop', category:'T-Shirt', subcategory:'Oversize Fit', price:750, stock:15, description:'New Oversize Fit drop with front/back imagery. Colors: White, Black, Dark Gray, Navy Blue, Burgundy.' },
+    { id:'tshirt-reg-1', name:'Regular Fit Tee', category:'T-Shirt', subcategory:'Regular', price:550, stock:18, description:'Classic everyday t-shirt, 100% cotton. Colors: White, Black, Navy Blue, Burgundy.' },
+    { id:'cloud-box-tee', name:'Cloud Box Tee', category:'T-Shirt', subcategory:'Box Fit', price:720, stock:20, description:'Cloud Box tee with front/back imagery. Colors: Black, White, Gray, Burgundy, Navy Blue, Red.' },
+    { id:'slouch-standard-tee', name:'Slouch Standard Tee', category:'T-Shirt', subcategory:'Oversize Fit', price:750, stock:20, description:'Slouch Standard tee with front/back imagery. Colors: Black, White, Gray, Burgundy, Navy Blue, Red.' },
+    { id:'tshirt-1', name:'Core T-Shirt', category:'T-Shirt', subcategory:'Box Fit', price:68, stock:20, description:'Original Core T-Shirt with a minimal boxy fit.' },
+    { id:'tshirt-2', name:'Contour Tee', category:'T-Shirt', subcategory:'Regular', price:74, stock:20, description:'Original Contour Tee with soft structure and tailored proportions.' },
   ];
   persistProds();
 }
@@ -1579,6 +1659,8 @@ function openNewProduct() {
   document.getElementById('pm-title').textContent = 'Add product';
   ['p-name','p-price','p-stock','p-desc','p-subcat','p-id'].forEach(id => { document.getElementById(id).value = ''; });
   document.getElementById('p-cat').value = 'T-Shirt';
+  document.getElementById('p-fits-row').style.display = 'none';
+  document.getElementById('p-price-grp').style.display = '';
   openModal('prod-modal');
 }
 
@@ -1594,6 +1676,15 @@ function openEditProd(id) {
   document.getElementById('p-price').value  = p.price;
   document.getElementById('p-stock').value  = p.stock;
   document.getElementById('p-desc').value   = p.description || '';
+  const hasFits = !!(p.fits && p.fits.length);
+  document.getElementById('p-fits-row').style.display  = hasFits ? '' : 'none';
+  document.getElementById('p-price-grp').style.display = hasFits ? 'none' : '';
+  if (hasFits) {
+    document.getElementById('p-fit1-lbl').textContent = `${p.fits[0].name} price (L.E)`;
+    document.getElementById('p-fit2-lbl').textContent = `${(p.fits[1] || p.fits[0]).name} price (L.E)`;
+    document.getElementById('p-fit1').value = p.fits[0].price;
+    document.getElementById('p-fit2').value = (p.fits[1] || p.fits[0]).price;
+  }
   openModal('prod-modal');
 }
 
@@ -1601,6 +1692,7 @@ function saveProd() {
   const nameVal = document.getElementById('p-name').value.trim();
   if (!nameVal) { toast('Product name is required', 'err'); return; }
   const newId = editProdId || (document.getElementById('p-id').value.trim() || ('prod-' + Date.now()));
+  const orig = editProdId ? state.prods.find(x => x.id === editProdId) : null;
   const p = {
     id:          newId,
     name:        nameVal,
@@ -1610,6 +1702,12 @@ function saveProd() {
     stock:       parseInt(document.getElementById('p-stock').value)   || 0,
     description: document.getElementById('p-desc').value.trim()
   };
+  if (orig && orig.fits && orig.fits.length) {
+    const f1 = parseFloat(document.getElementById('p-fit1').value) || 0;
+    const f2 = parseFloat(document.getElementById('p-fit2').value) || 0;
+    p.fits  = orig.fits.map((f, i) => ({ ...f, price: i === 0 ? f1 : (f2 || f1) }));
+    p.price = Math.min(...p.fits.map(f => f.price));
+  }
   if (editProdId) {
     state.prods = state.prods.map(x => x.id === editProdId ? p : x);
   } else {
