@@ -47,13 +47,20 @@
     <section class="container shop-controls reveal">
       <div class="filter-group">
         <button class="filter-chip active" data-filter="all">All</button>
+        <!-- Summer Collection (T-Shirts) hidden — restore this chip + the T-shirt cards below to bring it back
         <button class="filter-chip" data-filter="tshirt">T-Shirts</button>
+        -->
         <button class="filter-chip" data-filter="Pants">Pants</button>
-        <button class="filter-chip" data-filter="accessory">Accessories</button>
+        <button class="filter-chip" data-filter="hoodie">Hoodies</button>
+        <button class="filter-chip" data-filter="suit">Suits</button>
+        <button class="filter-chip" data-filter="crewneck">Crewnecks</button>
+        <button class="filter-chip" data-filter="zipper">Zippers</button>
       </div>
     </section>
 
-    <!-- T-shirt sub-filters (Box Fit / Oversize Fit / Regular) -->
+    <!-- Summer Collection (T-Shirts) hidden: the T-shirt fit sub-filters, products and their markup are
+         kept in the HTML comment block below so they can be restored later. -->
+    <!--
     <section class="container reveal" id="tshirt-subfilters" style="display:none; margin-bottom: 0;">
       <div class="subfilter-row">
         <span class="subfilter-label">Fit:</span>
@@ -65,178 +72,173 @@
         </div>
       </div>
     </section>
+    -->
 
     <section class="container product-grid shop-grid">
 
-      <!-- ── T-SHIRT: Box Fit ─────────────────────────────────────────────── -->
-      <article class="product-card reveal product-tilt" data-category="tshirt" data-subcategory="Box Fit">
-        <a href="product.html?id=tshirt-box-1" class="product-card__media product-img-frame">
-          <img src="assets/tshirt-box-black.PNG" alt="Box Fit Tee — Original Black" class="product-img" loading="lazy">
-          <span class="fit-badge">Box Fit</span>
-        </a>
-        <div class="product-card__body">
-          <div>
-            <span class="product-tag">T-Shirt · Box Fit · Original</span>
-            <h3>Box Fit Tee — Original</h3>
-            <div class="card-color-dots">
-              <span class="cdot" style="background:#FFFFFF" title="White"></span>
-              <span class="cdot" style="background:#0a0a0a; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
-              <span class="cdot" style="background:#8A8A8A" title="Gray"></span>
-              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
-            </div>
-          </div>
-          <div class="product-card__meta"><span>550 L.E</span><button class="primary-button add-to-cart" data-id="tshirt-box-1">Add to cart</button></div>
-        </div>
-      </article>
-
-      <!-- ── T-SHIRT: Box Fit New Drop ─────────────────────────────────────── -->
-      <article class="product-card reveal delay-1 product-tilt" data-category="tshirt" data-subcategory="Box Fit">
-        <a href="product.html?id=tshirt-box-new-1" class="product-card__media product-img-frame">
-          <img src="assets/box-fit/box_white1.PNG" alt="Box Fit Tee — New Drop White" class="product-img" loading="lazy">
-          <span class="fit-badge">Box Fit · New</span>
-        </a>
-        <div class="product-card__body">
-          <div>
-            <span class="product-tag">T-Shirt · Box Fit · New Drop</span>
-            <h3>Box Fit Tee — New Drop</h3>
-            <div class="card-color-dots">
-              <span class="cdot" style="background:#FFFFFF" title="White"></span>
-                <span class="cdot" style="background:#0A0A0A; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
-              <span class="cdot" style="background:#1B2A4A" title="Navy Blue"></span>
-              <span class="cdot" style="background:#555555" title="Dark Gray"></span>
-              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
-            </div>
-          </div>
-          <div class="product-card__meta"><span>720 L.E</span><button class="primary-button add-to-cart" data-id="tshirt-box-new-1">Add to cart</button></div>
-        </div>
-      </article>
-
-      <!-- ── T-SHIRT: Oversize Fit ───────────────────────────────────────── -->
-      <article class="product-card reveal delay-2 product-tilt" data-category="tshirt" data-subcategory="Oversize Fit">
-        <a href="product.html?id=tshirt-over-1" class="product-card__media product-img-frame">
-          <img src="assets/tshirt-box-burgundy.PNG" alt="Oversize Fit Tee — Original Black" class="product-img" loading="lazy">
-          <span class="fit-badge">Oversize Fit</span>
-        </a>
-        <div class="product-card__body">
-          <div>
-            <span class="product-tag">T-Shirt · Oversize Fit · Original</span>
-            <h3>Oversize Fit Tee — Original</h3>
-            <div class="card-color-dots">
-              <span class="cdot" style="background:#FFFFFF" title="White"></span>
-              <span class="cdot" style="background:#0a0a0a; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
-              <span class="cdot" style="background:#C0C0C0" title="Light Gray"></span>
-              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
-              <span class="cdot" style="background:#89C4E1" title="Baby Blue"></span>
-            </div>
-          </div>
-          <div class="product-card__meta"><span>600 L.E</span><button class="primary-button add-to-cart" data-id="tshirt-over-1">Add to cart</button></div>
-        </div>
-      </article>
-
-      <!-- ── T-SHIRT: Oversize Fit New Drop ───────────────────────────────── -->
-      <article class="product-card reveal delay-3 product-tilt" data-category="tshirt" data-subcategory="Oversize Fit">
-        <a href="product.html?id=tshirt-over-new-1" class="product-card__media product-img-frame">
-          <img src="assets/oversize-fit/over_navy_blue1.PNG" alt="Oversize Fit Tee — New Drop Black" class="product-img" loading="lazy">
-          <span class="fit-badge">Oversize · New</span>
-        </a>
-        <div class="product-card__body">
-          <div>
-            <span class="product-tag">T-Shirt · Oversize Fit · New Drop</span>
-            <h3>Oversize Fit Tee — New Drop</h3>
-            <div class="card-color-dots">
-              <span class="cdot" style="background:#FFFFFF" title="White"></span>
-              <span class="cdot" style="background:#0a0a0a; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
-              <span class="cdot" style="background:#555555" title="Dark Gray"></span>
-              <span class="cdot" style="background:#1B2A4A" title="Navy Blue"></span>
-              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
-            </div>
-          </div>
-          <div class="product-card__meta"><span>750 L.E</span><button class="primary-button add-to-cart" data-id="tshirt-over-new-1">Add to cart</button></div>
-        </div>
-      </article>
-
-      <!-- ── T-SHIRT: Regular Fit ────────────────────────────────────────── -->
-      <article class="product-card reveal delay-4 product-tilt" data-category="tshirt" data-subcategory="Regular">
-        <a href="product.html?id=tshirt-reg-1" class="product-card__media product-img-frame">
-          <img src="assets/tshirt-box-gray.PNG" alt="Regular Fit Tee" class="product-img" loading="lazy">
-          <span class="fit-badge">Regular</span>
-        </a>
-        <div class="product-card__body">
-          <div>
-            <span class="product-tag">T-Shirt · Regular</span>
-            <h3>Regular Fit Tee</h3>
-            <div class="card-color-dots">
-              <span class="cdot" style="background:#FFFFFF" title="White"></span>
-              <span class="cdot" style="background:#0a0a0a; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
-              <span class="cdot" style="background:#1B2A4A" title="Navy Blue"></span>
-              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
-            </div>
-          </div>
-          <div class="product-card__meta"><span>550 L.E</span><button class="primary-button add-to-cart" data-id="tshirt-reg-1">Add to cart</button></div>
-        </div>
-      </article>
-
-      <!-- ── T-SHIRT: Cloud Box tee ─────────────────────────────────────── -->
-      <article class="product-card reveal product-tilt" data-category="tshirt" data-subcategory="Box Fit">
-        <a href="product.html?id=cloud-box-tee" class="product-card__media product-img-frame">
-          <img src="assets/new/black-back.png" alt="Cloud Box tee White" class="product-img" loading="lazy">
-          <span class="fit-badge">Box Fit · New</span>
-        </a>
-        <div class="product-card__body">
-          <div>
-            <span class="product-tag">T-Shirt · Box Fit · New</span>
-            <h3>Cloud Box tee — Mentality Collection</h3>
-            <div class="card-color-dots">
-              <span class="cdot" style="background:#C62828" title="Red"></span>
-              <span class="cdot" style="background:#0A0A0A; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
-              <span class="cdot" style="background:#1B2A4A" title="Navy Blue"></span>
-              <span class="cdot" style="background:#FFFFFF" title="White"></span>
-              <span class="cdot" style="background:#8A8A8A" title="Gray"></span>
-              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
-            </div>
-          </div>
-          <div class="product-card__meta"><span>720 L.E</span><button class="primary-button add-to-cart" data-id="cloud-box-tee">Add to cart</button></div>
-        </div>
-      </article>
-
-      <!-- ── T-SHIRT: Slouch Standard tee ────────────────────────────────── -->
-      <article class="product-card reveal product-tilt" data-category="tshirt" data-subcategory="Oversize Fit">
-        <a href="product.html?id=slouch-standard-tee" class="product-card__media product-img-frame">
-          <img src="assets/new/black-face.png" alt="Slouch Standard tee White" class="product-img" loading="lazy">
-          <span class="fit-badge">Oversize · New</span>
-        </a>
-        <div class="product-card__body">
-          <div>
-            <span class="product-tag">T-Shirt · Oversize Fit · New</span>
-            <h3>Slouch Standard tee — Mentality Collection</h3>
-            <div class="card-color-dots">
-              <span class="cdot" style="background:#C62828" title="Red"></span>
-              <span class="cdot" style="background:#0A0A0A; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
-              <span class="cdot" style="background:#1B2A4A" title="Navy Blue"></span>
-              <span class="cdot" style="background:#FFFFFF" title="White"></span>
-              <span class="cdot" style="background:#8A8A8A" title="Gray"></span>
-              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
-            </div>
-          </div>
-          <div class="product-card__meta"><span>750 L.E</span><button class="primary-button add-to-cart" data-id="slouch-standard-tee">Add to cart</button></div>
-        </div>
-      </article>
+      <!--
+      T-SHIRT cards (Summer Collection) — HIDDEN. Original cards, kept for reference:
+        Box Fit Tee — Original            (tshirt-box-1)        550 L.E
+        Box Fit Tee — New Drop            (tshirt-box-new-1)    720 L.E
+        Oversize Fit Tee — Original       (tshirt-over-1)       600 L.E
+        Oversize Fit Tee — New Drop       (tshirt-over-new-1)   750 L.E
+        Regular Fit Tee                   (tshirt-reg-1)        550 L.E
+        Cloud Box tee                     (cloud-box-tee)       720 L.E
+        Slouch Standard tee               (slouch-standard-tee) 750 L.E
+      Product data still lives in main.js, so re-adding a card with data-category="tshirt" restores it.
+      -->
 
       <!-- ── PANTS ───────────────────────────────────────────────────────── -->
       <article class="product-card reveal product-tilt" data-category="Pants">
         <a href="product.html?id=Pants-1" class="product-card__media product-img-frame">
-          <img src="assets/IMG_1349.PNG" alt="Sweet Pants" class="product-img" loading="lazy">
+          <img src="assets/pants/pants-black.PNG" alt="Sweet Pants" class="product-img" loading="lazy">
         </a>
         <div class="product-card__body">
           <div>
             <span class="product-tag">Pants</span>
             <h3>Sweet Pants</h3>
+            <div class="card-color-dots">
+              <span class="cdot" style="background:#0a0a0a; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
+              <span class="cdot" style="background:#FFFFFF; border:1px solid rgba(255,255,255,0.18)" title="White"></span>
+              <span class="cdot" style="background:#5C4033" title="Brown"></span>
+              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
+              <span class="cdot" style="background:#555555" title="Dark Gray"></span>
+              <span class="cdot" style="background:#F4A6C0" title="Pink"></span>
+            </div>
           </div>
           <div class="product-card__meta"><span>600 L.E</span><button class="primary-button add-to-cart" data-id="Pants-1">Add to cart</button></div>
         </div>
       </article>
 
-      <!-- ── ACCESSORIES ─────────────────────────────────────────────────── -->
+      <!-- ── HOODIES (replaces Accessories) ──────────────────────────────── -->
+      <article class="product-card reveal product-tilt" data-category="hoodie">
+        <a href="product.html?id=hoodie-box-1" class="product-card__media product-img-frame">
+          <img src="assets/hoodie/hoodie-burgundy.jpeg" alt="Se7en Hoodie Box Fit" class="product-img" loading="lazy">
+          <span class="fit-badge">Box Fit</span>
+        </a>
+        <div class="product-card__body">
+          <div>
+            <span class="product-tag">Hoodie · Box Fit</span>
+            <h3>Se7en Hoodie — Box Fit</h3>
+            <div class="card-color-dots">
+              <span class="cdot" style="background:#0a0a0a; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
+              <span class="cdot" style="background:#FFFFFF; border:1px solid rgba(255,255,255,0.18)" title="White"></span>
+              <span class="cdot" style="background:#C0C0C0" title="Light Gray"></span>
+              <span class="cdot" style="background:#555555" title="Dark Gray"></span>
+              <span class="cdot" style="background:#1B2A4A" title="Navy Blue"></span>
+              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
+            </div>
+          </div>
+          <div class="product-card__meta"><span>900 L.E</span><button class="primary-button add-to-cart" data-id="hoodie-box-1">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="product-card reveal delay-1 product-tilt" data-category="hoodie">
+        <a href="product.html?id=hoodie-over-1" class="product-card__media product-img-frame">
+          <img src="assets/hoodie/hoodie-darkgrey.jpeg" alt="Se7en Hoodie Oversize Fit" class="product-img" loading="lazy">
+          <span class="fit-badge">Oversize Fit</span>
+        </a>
+        <div class="product-card__body">
+          <div>
+            <span class="product-tag">Hoodie · Oversize Fit</span>
+            <h3>Se7en Hoodie — Oversize Fit</h3>
+            <div class="card-color-dots">
+              <span class="cdot" style="background:#0a0a0a; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
+              <span class="cdot" style="background:#FFFFFF; border:1px solid rgba(255,255,255,0.18)" title="White"></span>
+              <span class="cdot" style="background:#C0C0C0" title="Light Gray"></span>
+              <span class="cdot" style="background:#555555" title="Dark Gray"></span>
+              <span class="cdot" style="background:#1B2A4A" title="Navy Blue"></span>
+              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
+            </div>
+          </div>
+          <div class="product-card__meta"><span>900 L.E</span><button class="primary-button add-to-cart" data-id="hoodie-over-1">Add to cart</button></div>
+        </div>
+      </article>
+
+      <!-- ── SUITS ───────────────────────────────────────────────────────── -->
+      <article class="product-card reveal delay-1 product-tilt" data-category="suit">
+        <a href="product.html?id=suit-1" class="product-card__media product-img-frame">
+          <img src="assets/suit/suit-lightgrey.jpeg" alt="Se7en Suit" class="product-img" loading="lazy">
+          <span class="fit-badge">New</span>
+        </a>
+        <div class="product-card__body">
+          <div>
+            <span class="product-tag">Suit</span>
+            <h3>Se7en Suit</h3>
+            <div class="card-color-dots">
+              <span class="cdot" style="background:#0a0a0a; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
+              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
+              <span class="cdot" style="background:#C0C0C0" title="Light Gray"></span>
+            </div>
+          </div>
+          <div class="product-card__meta"><span>1500 L.E</span><button class="primary-button add-to-cart" data-id="suit-1">Add to cart</button></div>
+        </div>
+      </article>
+
+      <!-- ── CREWNECKS ───────────────────────────────────────────────────── -->
+      <article class="product-card reveal delay-2 product-tilt" data-category="crewneck">
+        <a href="product.html?id=crewneck-box-1" class="product-card__media product-img-frame">
+          <img src="assets/croneck/croneck-white.jpeg" alt="Se7en Crewneck Box Fit" class="product-img" loading="lazy">
+          <span class="fit-badge">Box Fit</span>
+        </a>
+        <div class="product-card__body">
+          <div>
+            <span class="product-tag">Crewneck · Box Fit</span>
+            <h3>Se7en Crewneck — Box Fit</h3>
+            <div class="card-color-dots">
+              <span class="cdot" style="background:#0a0a0a; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
+              <span class="cdot" style="background:#FFFFFF; border:1px solid rgba(255,255,255,0.18)" title="White"></span>
+              <span class="cdot" style="background:#C0C0C0" title="Light Gray"></span>
+              <span class="cdot" style="background:#555555" title="Dark Gray"></span>
+              <span class="cdot" style="background:#1B2A4A" title="Navy Blue"></span>
+              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
+            </div>
+          </div>
+          <div class="product-card__meta"><span>800 L.E</span><button class="primary-button add-to-cart" data-id="crewneck-box-1">Add to cart</button></div>
+        </div>
+      </article>
+
+      <article class="product-card reveal delay-3 product-tilt" data-category="crewneck">
+        <a href="product.html?id=crewneck-over-1" class="product-card__media product-img-frame">
+          <img src="assets/croneck/croneck-navyblue.jpeg" alt="Se7en Crewneck Oversize Fit" class="product-img" loading="lazy">
+          <span class="fit-badge">Oversize Fit</span>
+        </a>
+        <div class="product-card__body">
+          <div>
+            <span class="product-tag">Crewneck · Oversize Fit</span>
+            <h3>Se7en Crewneck — Oversize Fit</h3>
+            <div class="card-color-dots">
+              <span class="cdot" style="background:#0a0a0a; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
+              <span class="cdot" style="background:#FFFFFF; border:1px solid rgba(255,255,255,0.18)" title="White"></span>
+              <span class="cdot" style="background:#C0C0C0" title="Light Gray"></span>
+              <span class="cdot" style="background:#555555" title="Dark Gray"></span>
+              <span class="cdot" style="background:#1B2A4A" title="Navy Blue"></span>
+              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
+            </div>
+          </div>
+          <div class="product-card__meta"><span>800 L.E</span><button class="primary-button add-to-cart" data-id="crewneck-over-1">Add to cart</button></div>
+        </div>
+      </article>
+
+      <!-- ── ZIPPERS ─────────────────────────────────────────────────────── -->
+      <article class="product-card reveal delay-3 product-tilt" data-category="zipper">
+        <a href="product.html?id=zipper-box-1" class="product-card__media product-img-frame">
+          <img src="assets/zipper/zip-burgundy.png" alt="Se7en Zipper Box Fit" class="product-img" loading="lazy">
+          <span class="fit-badge">Box Fit</span>
+        </a>
+        <div class="product-card__body">
+          <div>
+            <span class="product-tag">Zipper · Box Fit</span>
+            <h3>Se7en Zipper — Box Fit</h3>
+            <div class="card-color-dots">
+              <span class="cdot" style="background:#0a0a0a; border:1px solid rgba(255,255,255,0.18)" title="Black"></span>
+              <span class="cdot" style="background:#6E1423" title="Burgundy"></span>
+              <span class="cdot" style="background:#C0C0C0" title="Light Gray"></span>
+            </div>
+          </div>
+          <div class="product-card__meta"><span>950 L.E</span><button class="primary-button add-to-cart" data-id="zipper-box-1">Add to cart</button></div>
+        </div>
+      </article>
 
     </section>
   </main>

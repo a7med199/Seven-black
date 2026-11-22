@@ -82,12 +82,62 @@ const SIZE_CHARTS = {
     ],
   },
   'Pants-1': {
-    label: 'Wide Leg Pants — Measurements',
+    label: 'Street Pants — Measurements',
     columns: ['Size', 'Width (cm)', 'Thigh (cm)', 'Length (cm)'],
     rows: [
-      ['L',   '50', '30', '105'],
-      ['XL',  '55', '35', '107'],
-      ['XXL', '60', '40', '110'],
+      ['L',   '42', '32', '106'],
+      ['XL',  '44', '34', '108'],
+      ['XXL', '46', '36', '110'],
+    ]
+  },
+  'hoodie-box-1': {
+    label: 'Box Fit Hoodie — Measurements',
+    columns: ['Size', 'Width (cm)', 'Length (cm)'],
+    rows: [
+      ['M', '60', '68'],
+      ['L', '62', '69'],
+      ['XL', '64', '70'],
+      ['XXL', '66', '71'],
+    ]
+  },
+  'hoodie-over-1': {
+    label: 'Oversize Fit Hoodie — Measurements',
+    columns: ['Size', 'Width (cm)', 'Length (cm)'],
+    rows: [
+      ['M', '60', '72'],
+      ['L', '62', '74'],
+      ['XL', '64', '75'],
+      ['XXL', '66', '78'],
+    ]
+  },
+  'crewneck-box-1': {
+    label: 'Box Fit Crewneck — Measurements',
+    columns: ['Size', 'Width (cm)', 'Length (cm)'],
+    rows: [
+      ['M', '60', '68'],
+      ['L', '62', '69'],
+      ['XL', '64', '70'],
+      ['XXL', '66', '71'],
+    ]
+  },
+  'crewneck-over-1': {
+    label: 'Oversize Fit Crewneck — Measurements',
+    columns: ['Size', 'Width (cm)', 'Length (cm)'],
+    rows: [
+      ['M', '60', '72'],
+      ['L', '62', '74'],
+      ['XL', '64', '76'],
+      ['XXL', '66', '78'],
+    ]
+  },
+  'zipper-box-1': {
+    label: 'Double Zip-Up Box Fit Hoodie — Measurements',
+    columns: ['Size', 'Width (cm)', 'Length (cm)'],
+    rows: [
+      ['M', '60', '68'],
+      ['L', '62', '69'],
+      ['XL', '64', '70'],
+      ['XXL', '66', '71'],
     ]
   },
 };
@@ -241,9 +291,44 @@ const TSHIRT_COLORS = [
 ];
 
 const PANTS_COLORS = [
-  { name: 'White', hex: '#FFFFFF', threehex: 0xf5f5f5, images: { 'Pants-1': 'assets/IMG_1349.PNG' } },
-  { name: 'Gray',  hex: '#8A8A8A', threehex: 0x8a8a8a, images: { 'Pants-1': 'assets/IMG_1341.PNG' } },
-  { name: 'Black', hex: '#0a0a0a', threehex: 0x0a0a0a, images: { 'Pants-1': 'assets/IMG_1346.PNG' } },
+  { name: 'Black', hex: '#0a0a0a', threehex: 0x0a0a0a, images: { 'Pants-1': 'assets/pants/pants-black.PNG' } },
+  { name: 'White', hex: '#FFFFFF', threehex: 0xf5f5f5, images: { 'Pants-1': 'assets/pants/pants-white.PNG' } },
+  { name: 'Brown', hex: '#5C4033', threehex: 0x5c4033, images: { 'Pants-1': 'assets/pants/pants-brown.PNG' } },
+  { name: 'Burgundy', hex: '#6E1423', threehex: 0x6e1423, images: { 'Pants-1': 'assets/pants/pants-burgundy.PNG' } },
+  { name: 'Dark Gray', hex: '#555555', threehex: 0x555555, images: { 'Pants-1': 'assets/pants/pants-darkgrey.PNG' } },
+  { name: 'Pink', hex: '#F4A6C0', threehex: 0xf4a6c0, images: { 'Pants-1': 'assets/pants/pants-pink.PNG' } },
+];
+
+// Hoodies — same photo per color is used for both Box Fit and Oversize Fit
+const HOODIE_COLORS = [
+  { name: 'Black', hex: '#0a0a0a', threehex: 0x0a0a0a, images: { 'hoodie-box-1': 'assets/hoodie/hoodie-black.PNG', 'hoodie-over-1': 'assets/hoodie/hoodie-black.PNG' } },
+  { name: 'White', hex: '#FFFFFF', threehex: 0xf5f5f5, images: { 'hoodie-box-1': 'assets/hoodie/hoodie-white.PNG', 'hoodie-over-1': 'assets/hoodie/hoodie-white.PNG' } },
+  { name: 'Light Gray', hex: '#C0C0C0', threehex: 0xc0c0c0, images: { 'hoodie-box-1': 'assets/hoodie/hoodie-grey.PNG', 'hoodie-over-1': 'assets/hoodie/hoodie-grey.PNG' } },
+  { name: 'Dark Gray', hex: '#555555', threehex: 0x555555, images: { 'hoodie-box-1': 'assets/hoodie/hoodie-darkgrey.PNG', 'hoodie-over-1': 'assets/hoodie/hoodie-darkgrey.PNG' } },
+  { name: 'Navy Blue', hex: '#1B2A4A', threehex: 0x1b2a4a, images: { 'hoodie-box-1': 'assets/hoodie/hoodie-navyblue.PNG', 'hoodie-over-1': 'assets/hoodie/hoodie-navyblue.PNG' } },
+  { name: 'Burgundy', hex: '#6E1423', threehex: 0x6e1423, images: { 'hoodie-box-1': 'assets/hoodie/hoodie-burgundy.PNG', 'hoodie-over-1': 'assets/hoodie/hoodie-burgundy.PNG' } },
+];
+
+// Crewnecks — same photo per color is used for both Box Fit and Oversize Fit
+const CREWNECK_COLORS = [
+  { name: 'Black', hex: '#0a0a0a', threehex: 0x0a0a0a, images: { 'crewneck-box-1': 'assets/croneck/croneck-black.PNG', 'crewneck-over-1': 'assets/croneck/croneck-black.PNG' } },
+  { name: 'White', hex: '#FFFFFF', threehex: 0xf5f5f5, images: { 'crewneck-box-1': 'assets/croneck/croneck-white.PNG', 'crewneck-over-1': 'assets/croneck/croneck-white.PNG' } },
+  { name: 'Light Gray', hex: '#C0C0C0', threehex: 0xc0c0c0, images: { 'crewneck-box-1': 'assets/croneck/croneck-lightgrey.PNG', 'crewneck-over-1': 'assets/croneck/croneck-lightgrey.PNG' } },
+  { name: 'Dark Gray', hex: '#555555', threehex: 0x555555, images: { 'crewneck-box-1': 'assets/croneck/croneck-darkgrey.PNG', 'crewneck-over-1': 'assets/croneck/croneck-darkgrey.PNG' } },
+  { name: 'Navy Blue', hex: '#1B2A4A', threehex: 0x1b2a4a, images: { 'crewneck-box-1': 'assets/croneck/croneck-navyblue.PNG', 'crewneck-over-1': 'assets/croneck/croneck-navyblue.PNG' } },
+  { name: 'Burgundy', hex: '#6E1423', threehex: 0x6e1423, images: { 'crewneck-box-1': 'assets/croneck/croneck-burgundy.PNG', 'crewneck-over-1': 'assets/croneck/croneck-burgundy.PNG' } },
+];
+
+const ZIPPER_COLORS = [
+  { name: 'Black', hex: '#0a0a0a', threehex: 0x0a0a0a, images: { 'zipper-box-1': 'assets/zipper/zip-black.PNG' } },
+  { name: 'Burgundy', hex: '#6E1423', threehex: 0x6e1423, images: { 'zipper-box-1': 'assets/zipper/zip-burgundy.PNG' } },
+  { name: 'Light Gray', hex: '#C0C0C0', threehex: 0xc0c0c0, images: { 'zipper-box-1': 'assets/zipper/zip-lightgrey.PNG' } },
+];
+
+const SUIT_COLORS = [
+  { name: 'Black', hex: '#0a0a0a', threehex: 0x0a0a0a, images: { 'suit-1': 'assets/suit/suit-black.PNG' } },
+  { name: 'Burgundy', hex: '#6E1423', threehex: 0x6e1423, images: { 'suit-1': 'assets/suit/suit-burgundy.PNG' } },
+  { name: 'Light Gray', hex: '#C0C0C0', threehex: 0xc0c0c0, images: { 'suit-1': 'assets/suit/suit-lightgrey.PNG' } },
 ];
 
 // ─── Product catalog ───────────────────────────────────────────────────────────
@@ -283,7 +368,15 @@ const PRODUCTS = {
   },
   'accessory-1': { id: 'accessory-1', name: 'Signature Cap', category: 'Accessory', type: 'cap', price: 52, description: 'An everyday cap stripped down to proportion, contrast, and shape.' },
   'accessory-2': { id: 'accessory-2', name: 'Utility Tote', category: 'Accessory', type: 'bag', price: 86, description: 'A premium carry-all designed with clean geometry.' },
-  'Pants-1': { id: 'Pants-1', name: 'Monolith Pants', category: 'Pants', type: 'Pants', price: 600, currency: 'L.E', colors: PANTS_COLORS, image: 'assets/IMG_1349.PNG', description: 'Premium heavyweight Pants with a clean oversized silhouette and refined monochrome detailing.' },
+  'Pants-1': { id: 'Pants-1', name: 'Monolith Pants', category: 'Pants', type: 'Pants', price: 600, currency: 'L.E', colors: PANTS_COLORS, image: 'assets/pants/pants-black.PNG', description: 'Premium heavyweight Pants with a clean oversized silhouette and refined monochrome detailing.' },
+
+  // ── New sections (placeholder images/prices — update when real product assets are ready) ──
+  'hoodie-box-1': { id: 'hoodie-box-1', name: 'Se7en Hoodie — Box Fit', category: 'Hoodie', subcategory: 'Box Fit', type: 'hoodie', price: 900, currency: 'L.E', colors: HOODIE_COLORS, sizes: ['M', 'L', 'XL', 'XXL'], image: 'assets/hoodie/hoodie-black.PNG', description: 'Premium heavyweight Se7en hoodie in a structured box fit.' },
+  'hoodie-over-1': { id: 'hoodie-over-1', name: 'Se7en Hoodie — Oversize Fit', category: 'Hoodie', subcategory: 'Oversize Fit', type: 'hoodie', price: 900, currency: 'L.E', colors: HOODIE_COLORS, sizes: ['M', 'L', 'XL', 'XXL'], image: 'assets/hoodie/hoodie-black.PNG', description: 'Premium heavyweight Se7en hoodie in a relaxed oversize fit.' },
+  'suit-1': { id: 'suit-1', name: 'Se7en Suit', category: 'Suit', type: 'tshirt', price: 1500, currency: 'L.E', colors: SUIT_COLORS, sizes: ['M', 'L', 'XL', 'XXL'], image: 'assets/suit/suit-black.PNG', description: 'Matching Se7en suit set with a refined monochrome look and a comfortable fit.' },
+  'crewneck-box-1': { id: 'crewneck-box-1', name: 'Se7en Crewneck — Box Fit', category: 'Crewneck', subcategory: 'Box Fit', type: 'tshirt', price: 800, currency: 'L.E', colors: CREWNECK_COLORS, sizes: ['M', 'L', 'XL', 'XXL'], image: 'assets/croneck/croneck-black.PNG', description: 'Soft premium Se7en crewneck in a structured box fit.' },
+  'crewneck-over-1': { id: 'crewneck-over-1', name: 'Se7en Crewneck — Oversize Fit', category: 'Crewneck', subcategory: 'Oversize Fit', type: 'tshirt', price: 800, currency: 'L.E', colors: CREWNECK_COLORS, sizes: ['M', 'L', 'XL', 'XXL'], image: 'assets/croneck/croneck-black.PNG', description: 'Soft premium Se7en crewneck in a relaxed oversize fit.' },
+  'zipper-box-1': { id: 'zipper-box-1', name: 'Se7en Zipper — Box Fit', category: 'Zipper', subcategory: 'Box Fit', type: 'hoodie', price: 950, currency: 'L.E', colors: ZIPPER_COLORS, sizes: ['M', 'L', 'XL', 'XXL'], image: 'assets/zipper/zip-black.PNG', description: 'Double zip-up Se7en hoodie in a structured box fit.' },
 };
 
 // Product thumbnail map for cart
@@ -295,7 +388,13 @@ const PRODUCT_THUMBNAILS = {
   'tshirt-box-new-1':  'assets/box-fit/box_white1.PNG',
   'tshirt-over-new-1': 'assets/oversize-fit/over_over_black1.PNG',
   'tshirt-reg-1':  'assets/tshirt-box-navy.PNG',
-  'Pants-1':       'assets/IMG_1349.PNG',
+  'Pants-1':       'assets/pants/pants-black.PNG',
+  'hoodie-box-1': 'assets/hoodie/hoodie-black.PNG',
+  'hoodie-over-1': 'assets/hoodie/hoodie-black.PNG',
+  'suit-1': 'assets/suit/suit-black.PNG',
+  'crewneck-box-1': 'assets/croneck/croneck-black.PNG',
+  'crewneck-over-1': 'assets/croneck/croneck-black.PNG',
+  'zipper-box-1': 'assets/zipper/zip-black.PNG',
 };
 
 // ─── Cart ─────────────────────────────────────────────────────────────────────
@@ -420,12 +519,15 @@ if (product.colors && item.color) {
       ? `<img src="${thumb}" alt="${product.name}" loading="lazy">`
       : `<div class="cart-item__thumb-fallback">👕</div>`;
     const colorLine = item.color ? item.color + ' · ' : '';
+    const swatchHTML = (product.colors && product.colors.length > 1)
+      ? product.colors.map(c => `<button type="button" class="cart-swatch" data-swatch-index="${index}" data-swatch-color="${c.name}" title="${c.name}" aria-label="${c.name}" style="width:16px;height:16px;padding:0;border-radius:50%;cursor:pointer;flex-shrink:0;background:${c.hex};border:2px solid ${c.name === item.color ? '#fff' : 'rgba(255,255,255,0.22)'};transform:${c.name === item.color ? 'scale(1.15)' : 'none'}"></button>`).join('')
+      : '';
     return `
       <div class="cart-item" id="cart-item-${index}">
         <div class="cart-item__thumb">${thumbHTML}</div>
         <div class="cart-item__body">
           <div class="cart-item__name">${product.name}</div>
-          <div class="cart-item__meta">${colorLine}Size ${item.size}</div>
+          <div class="cart-item__meta" style="display:flex;align-items:center;flex-wrap:wrap;gap:5px">${swatchHTML}<span>${colorLine}Size ${item.size}</span></div>
           <div class="cart-item__row">
             <div class="qty-control">
               <button class="qty-btn" data-qty-index="${index}" data-delta="-1" aria-label="Decrease">−</button>
@@ -448,6 +550,16 @@ if (product.colors && item.color) {
       const delta = Number(btn.dataset.delta);
       if (!state.cart[idx]) return;
       state.cart[idx].quantity = Math.max(1, state.cart[idx].quantity + delta);
+      saveCart();
+    });
+  });
+
+  // Per-item color selection
+  qsa('[data-swatch-index]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.swatchIndex);
+      if (!state.cart[idx]) return;
+      state.cart[idx].color = btn.dataset.swatchColor;
       saveCart();
     });
   });
@@ -1138,6 +1250,37 @@ function runProductScene() {
     requestAnimationFrame(animate);
   })();
 }
+
+// ─── Image extension auto-detect ──────────────────────────────────────────────
+// Product photos are referenced as .PNG; if a file is really .png / .jpg / .jpeg / .webp
+// the browser fails to load it, so we automatically try the other common extensions.
+(function setupImageFallback() {
+  const EXTS = ['PNG', 'png', 'jpg', 'JPG', 'jpeg', 'JPEG', 'webp', 'WEBP'];
+  const RE = /^(assets\/(?:hoodie|croneck|suit|zipper|pants)\/[^.?#]+)\.([A-Za-z]+)$/;
+
+  function tryNext(img) {
+    const src = img.getAttribute('src') || '';
+    const m = src.match(RE);
+    if (!m) return;
+    const base = m[1];
+    if (img.dataset.fbBase !== base) { img.dataset.fbBase = base; img.dataset.fbTried = m[2]; }
+    const tried = img.dataset.fbTried.split(',');
+    if (!tried.includes(m[2])) tried.push(m[2]);
+    const next = EXTS.find(ext => !tried.includes(ext));
+    img.dataset.fbTried = tried.join(',');
+    if (next) img.src = `${base}.${next}`;
+  }
+
+  document.addEventListener('error', e => {
+    if (e.target instanceof HTMLImageElement) tryNext(e.target);
+  }, true);
+
+  const scan = () => document.querySelectorAll('img').forEach(img => {
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) tryNext(img);
+  });
+  document.addEventListener('DOMContentLoaded', scan);
+  window.addEventListener('load', scan);
+})();
 
 // ─── Boot ─────────────────────────────────────────────────────────────────────
 function init() {
