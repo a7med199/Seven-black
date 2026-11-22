@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="styles.css" />
   <style>
+    /* Promo bar is hidden, so the header must sit at the very top (overrides the mobile top:50px) */
+    .site-header { top: 0 !important; }
+
     /* Featured card image frame */
     .feature-card__media.img-frame {
       min-height: 340px;
@@ -89,11 +92,13 @@
 <body data-page="home">
   <div class="page-transition"></div>
 
+  <!-- Promo bar HIDDEN. Uncomment to restore (also remove the ".site-header { top: 0 !important; }" rule above).
   <div class="promo-bar">
     <span>🏷️ USE CODE: <strong>SEV10</strong></span>
     <span class="promo-separator">|</span>
     <span>Get 10% off on your first order</span>
   </div>
+  -->
 
   <header class="site-header" id="siteHeader">
     <nav class="navbar container">
